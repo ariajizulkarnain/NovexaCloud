@@ -1,285 +1,344 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') — CloudStorage Akademik</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Dashboard') — NovexaCloud</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         :root {
-            --bg-canvas: #f8fafc;
-            --bg-surface: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-subtle: #e2e8f0;
-            --accent-primary: #4f46e5;
-            --accent-primary-hover: #4338ca;
-            --accent-secondary: #2563eb;
-            --accent-soft: #eef2ff;
-            --sidebar-width: 264px;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --navy: #0f172a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e8edf4;
+            --canvas: #f8fafc;
+            --white: #ffffff;
+            --sidebar-width: 260px;
         }
 
-        *,
-        *::before,
-        *::after {
+        * {
             box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-main);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             margin: 0;
+            background: var(--canvas);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
 
+        a {
+            text-decoration: none;
+        }
+
         /* Sidebar */
+
         .app-sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
             width: var(--sidebar-width);
             height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: var(--bg-surface);
-            border-right: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
+            background: var(--white);
+            border-right: 1px solid var(--border);
             z-index: 1045;
-            transition: transform 0.25s ease;
+            transition: transform .25s ease;
         }
 
         .brand-box {
-            padding: 1.25rem 1.35rem;
-            border-bottom: 1px solid var(--border-subtle);
+            height: 82px;
+            padding: 0 24px;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
         }
 
         .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: #ffffff;
-            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
-            flex-shrink: 0;
+            color: white;
+            font-size: 21px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, .23);
         }
 
         .brand-title {
+            font-size: 17px;
             font-weight: 800;
-            font-size: 1rem;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            color: var(--text-main);
+            letter-spacing: -.7px;
+            color: var(--navy);
+        }
+
+        .brand-title span {
+            color: var(--primary);
         }
 
         .brand-subtitle {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: var(--text-muted);
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+            letter-spacing: .5px;
         }
 
         .sidebar-nav {
-            padding: 1.1rem 0.9rem;
             flex: 1;
+            padding: 24px 16px;
             overflow-y: auto;
         }
 
         .nav-section-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            padding: 0 12px;
+            margin: 15px 0 10px;
             color: #94a3b8;
-            padding: 0 0.65rem;
-            margin: 0.75rem 0 0.45rem;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
         }
 
         .sidebar-link {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
-            padding: 0.68rem 0.8rem;
+            gap: 12px;
+            padding: 12px 13px;
+            margin-bottom: 5px;
             border-radius: 10px;
-            color: #475569;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.92rem;
-            margin-bottom: 0.2rem;
-            transition: all 0.18s ease;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s ease;
         }
 
         .sidebar-link i {
-            font-size: 1.05rem;
-            color: #64748b;
-            transition: color 0.18s ease;
+            font-size: 18px;
         }
 
         .sidebar-link:hover {
-            background-color: #f1f5f9;
-            color: var(--text-main);
-        }
-
-        .sidebar-link:hover i {
-            color: var(--accent-primary);
+            background: #f1f5f9;
+            color: var(--primary);
         }
 
         .sidebar-link.active {
-            background-color: var(--accent-soft);
-            color: var(--accent-primary);
-            font-weight: 600;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
         }
 
-        .sidebar-link.active i {
-            color: var(--accent-primary);
+        .format-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 10px;
+        }
+
+        .format-item {
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 700;
         }
 
         .sidebar-footer {
-            padding: 1rem 1.25rem;
-            border-top: 1px solid var(--border-subtle);
-            background-color: #fafbff;
+            padding: 16px;
+            border-top: 1px solid var(--border);
         }
 
         .storage-pill {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
+            padding: 14px;
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 0.75rem 0.85rem;
+            background: #fafcff;
         }
 
-        /* Main Shell */
+        .online-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            margin-right: 5px;
+        }
+
+        /* Main */
+
         .app-main-wrapper {
-            margin-left: var(--sidebar-width);
-            min-width: 0;
             min-height: 100vh;
+            margin-left: var(--sidebar-width);
             display: flex;
             flex-direction: column;
-            overflow-x: clip;
+            min-width: 0;
         }
 
         .app-topbar {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 0.85rem 1.75rem;
             position: sticky;
             top: 0;
             z-index: 1020;
+            min-height: 76px;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(255,255,255,.94);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
         }
 
-        .topbar-search .form-control {
-            background-color: #f8fafc;
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            font-size: 0.88rem;
-            padding-left: 2.3rem;
+        .topbar-context {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
         }
 
-        .topbar-search .form-control:focus {
-            background-color: #ffffff;
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        .topbar-search {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
         }
 
         .topbar-search .search-icon {
             position: absolute;
-            left: 0.8rem;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--text-muted);
+            color: #94a3b8;
             pointer-events: none;
         }
 
-        .app-content {
-            padding: 1.75rem;
-            flex: 1;
+        .topbar-search .form-control {
+            height: 43px;
+            padding-left: 42px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 12px;
         }
 
-        /* Cards & UI Elements */
+        .topbar-search .form-control:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        }
+
+        .topbar-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .topbar-status i {
+            color: #22c55e;
+            font-size: 9px;
+        }
+
+        .app-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        /* Shared UI */
+
         .saas-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(15,23,42,.025);
         }
 
         .hover-lift {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
 
         .hover-lift:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08);
-            border-color: #c7d2fe;
+            box-shadow: 0 12px 25px rgba(15,23,42,.07);
         }
 
         .icon-badge {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+            width: 45px;
+            height: 45px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
             flex-shrink: 0;
+            border-radius: 12px;
+            font-size: 20px;
         }
 
         .btn-primary {
-            background-color: var(--accent-primary);
-            border-color: var(--accent-primary);
-            border-radius: 10px;
+            background: var(--primary);
+            border-color: var(--primary);
+            border-radius: 9px;
             font-weight: 600;
         }
 
         .btn-primary:hover,
         .btn-primary:focus {
-            background-color: var(--accent-primary-hover);
-            border-color: var(--accent-primary-hover);
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
         }
 
         .btn-outline-primary {
-            color: var(--accent-primary);
-            border-color: #c7d2fe;
-            border-radius: 10px;
+            color: var(--primary);
+            border-color: #bfdbfe;
+            border-radius: 9px;
             font-weight: 600;
         }
 
         .btn-outline-primary:hover {
-            background-color: var(--accent-soft);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .form-control,
         .form-select {
-            border-radius: 10px;
-            border-color: #cbd5e1;
-            padding: 0.58rem 0.85rem;
-            font-size: 0.9rem;
+            border-radius: 9px;
+            border-color: #dbe3ed;
+            font-size: 13px;
+            padding: 10px 13px;
         }
 
         .form-control:focus,
         .form-select:focus {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
         }
+
+        /* Mobile */
 
         .sidebar-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(15,23,42,.45);
             z-index: 1040;
         }
 
@@ -301,34 +360,60 @@
             }
 
             .app-topbar {
-                padding: 0.75rem 1rem;
+                min-height: 68px;
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-search {
+                max-width: none;
+                order: 3;
+                flex-basis: 100%;
             }
 
             .app-content {
-                padding: 1.15rem;
+                padding: 20px 16px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .topbar-context {
+                display: none;
+            }
+
+            .topbar-status {
+                font-size: 10px;
+            }
+
+            .app-content {
+                padding: 16px 12px;
             }
         }
     </style>
 
     @stack('styles')
 </head>
+
 <body>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <aside class="app-sidebar" id="appSidebar" aria-label="Navigasi Utama">
+
         <div class="brand-box">
             <div class="brand-logo">
                 <i class="bi bi-clouds-fill"></i>
             </div>
+
             <div>
-                <div class="brand-title">CloudStorage</div>
-                <div class="brand-subtitle">Academic Bucket Hub</div>
+                <div class="brand-title">Novexa<span>Cloud</span></div>
+                <div class="brand-subtitle">YOUR DIGITAL STORAGE</div>
             </div>
         </div>
 
         <nav class="sidebar-nav">
-            <div class="nav-section-label">Menu Utama</div>
+
+            <div class="nav-section-label">Workspace</div>
 
             <a href="{{ route('dashboard') }}"
                class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -338,75 +423,95 @@
 
             <a href="{{ route('buckets.index') }}"
                class="sidebar-link {{ request()->routeIs('buckets.*', 'folders.*') ? 'active' : '' }}">
-                <i class="bi bi-hdd-stack"></i>
+                <i class="bi bi-folder2-open"></i>
                 <span>My Buckets</span>
             </a>
 
             <a href="{{ route('search.index') }}"
                class="sidebar-link {{ request()->routeIs('search.*') ? 'active' : '' }}">
                 <i class="bi bi-search"></i>
-                <span>Pencarian File</span>
+                <span>File Search</span>
             </a>
 
-            <div class="nav-section-label">Format Didukung</div>
-            <div class="px-2 d-flex flex-wrap gap-1">
-                <span class="badge rounded-pill text-bg-light border text-secondary">PDF</span>
-                <span class="badge rounded-pill text-bg-light border text-secondary">DOCX</span>
-                <span class="badge rounded-pill text-bg-light border text-secondary">XLSX</span>
-                <span class="badge rounded-pill text-bg-light border text-secondary">JPG</span>
-                <span class="badge rounded-pill text-bg-light border text-secondary">JPEG</span>
+            <div class="nav-section-label">Supported Formats</div>
+
+            <div class="format-list">
+                <span class="format-item">PDF</span>
+                <span class="format-item">DOCX</span>
+                <span class="format-item">XLSX</span>
+                <span class="format-item">JPG</span>
+                <span class="format-item">JPEG</span>
             </div>
+
         </nav>
 
         <div class="sidebar-footer">
             <div class="storage-pill">
-                <div class="d-flex align-items-center justify-content-between mb-1">
-                    <span class="small fw-semibold text-dark">
-                        <i class="bi bi-shield-check text-indigo-600 me-1" style="color: var(--accent-primary);"></i>
-                        Bucket Storage
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="small fw-bold text-dark">
+                        <i class="bi bi-cloud-check text-primary me-1"></i>
+                        Cloud Status
                     </span>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill" style="font-size: 0.7rem;">
-                        Online
+
+                    <span class="small text-success fw-semibold">
+                        <span class="online-dot"></span>Online
                     </span>
                 </div>
-                <div class="text-secondary" style="font-size: 0.75rem;">
-                    Simulasi Penyimpanan Awan Institusi Pendidikan
+
+                <div class="text-secondary" style="font-size:11px;">
+                    Your files, securely organized.
                 </div>
             </div>
         </div>
+
     </aside>
 
     <div class="app-main-wrapper">
-        <header class="app-topbar d-flex align-items-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-2">
+
+        <header class="app-topbar">
+
+            <div class="d-flex align-items-center gap-3">
                 <button type="button"
                         class="btn btn-light border d-lg-none"
                         id="sidebarToggleBtn"
                         aria-label="Buka Menu">
                     <i class="bi bi-list fs-5"></i>
                 </button>
-                <div class="d-none d-sm-block">
-                    <span class="text-secondary small fw-medium">@yield('page_context', 'Academic Cloud Storage')</span>
-                </div>
+
+                <span class="topbar-context">
+                    @yield('page_context', 'Your personal cloud workspace')
+                </span>
             </div>
 
-            <form action="{{ route('search.index') }}" method="GET" class="topbar-search position-relative flex-grow-1" style="max-width: 420px;">
+            <form action="{{ route('search.index') }}"
+                  method="GET"
+                  class="topbar-search">
+
                 <i class="bi bi-search search-icon"></i>
+
                 <input type="search"
                        name="q"
                        value="{{ request('q') }}"
                        class="form-control"
-                       placeholder="Cari file di seluruh bucket..."
-                       aria-label="Cari file di seluruh bucket">
+                       placeholder="Search your files and folders..."
+                       aria-label="Cari file">
             </form>
+
+            <div class="topbar-status">
+                <i class="bi bi-circle-fill"></i>
+                Cloud Connected
+            </div>
+
         </header>
 
         <main class="app-content">
             @yield('content')
         </main>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
         (function () {
             const sidebar = document.getElementById('appSidebar');
@@ -434,6 +539,8 @@
             backdrop?.addEventListener('click', closeSidebar);
         })();
     </script>
+
     @stack('scripts')
+
 </body>
 </html>

@@ -252,6 +252,249 @@
             padding-left: .6rem;
             padding-right: .6rem;
         }
+
+
+    /* =====================================
+    NOVEXACLOUD - DETAIL BUCKET REDESIGN
+    ===================================== */
+
+    /* Main bucket header */
+    .saas-card {
+        border: 1px solid #e8edf4;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+    }
+
+    .saas-card h3 {
+        color: #0f172a;
+        letter-spacing: -.5px;
+    }
+
+    .icon-badge {
+        border-radius: 13px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        font-size: 12px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: #cbd5e1;
+    }
+
+    /* Toolbar */
+    .drive-toolbar {
+        gap: 15px;
+    }
+
+    .drive-toolbar .btn {
+        min-height: 40px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+    .drive-search input {
+        min-height: 43px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border-color: #e8edf4;
+        font-size: 13px;
+    }
+
+    .drive-search input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+    }
+
+    /* Section */
+    .drive-section {
+        border-radius: 16px;
+        padding: 23px !important;
+    }
+
+    .drive-section-heading h6 {
+        font-size: 15px;
+        color: #0f172a;
+    }
+
+    /* Folder cards */
+    .drive-folder-grid {
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px;
+    }
+
+    .drive-folder-item {
+        border: 1px solid #e8edf4;
+        border-radius: 13px;
+        transition: .2s ease;
+    }
+
+    .drive-folder-item:hover {
+        border-color: #bfdbfe;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, .07);
+        transform: translateY(-2px);
+    }
+
+    .drive-folder-link {
+        padding: 17px !important;
+    }
+
+    .drive-folder-icon {
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 12px;
+    }
+
+    .drive-folder-name {
+        color: #1e293b;
+        font-size: 13px;
+    }
+
+    .drive-folder-delete {
+        padding: 0 15px 13px;
+    }
+
+    .drive-folder-delete .btn {
+        border-radius: 8px;
+    }
+
+    /* File cards */
+    .drive-file-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+    }
+
+    .drive-file-item {
+        border: 1px solid #e8edf4;
+        border-radius: 13px;
+        transition: .2s ease;
+    }
+
+    .drive-file-item:hover {
+        border-color: #bfdbfe;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+    }
+
+    .drive-file-main {
+        padding: 17px;
+    }
+
+    .drive-file-icon {
+        border-radius: 12px;
+    }
+
+    .drive-file-name {
+        font-size: 13px;
+        color: #1e293b;
+    }
+
+    .drive-file-actions {
+        padding: 0 17px 15px;
+        gap: 7px;
+    }
+
+    .drive-file-actions .btn {
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    /* View buttons */
+    .drive-view-btn {
+        border-radius: 8px !important;
+        min-width: 36px;
+    }
+
+    .drive-view-btn.active {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+    }
+
+    /* Empty state */
+    .drive-empty {
+        border: 1px dashed #cbd5e1;
+        border-radius: 13px;
+        background: #f8fafc;
+        padding: 42px 20px;
+    }
+
+    .drive-empty i {
+        color: #93c5fd;
+    }
+
+    /* Upload area */
+    .dropzone-box {
+        border: 2px dashed #bfdbfe;
+        border-radius: 15px;
+        background: #f8fbff;
+        padding: 35px 20px;
+    }
+
+    .dropzone-box:hover,
+    .dropzone-box.drag-over {
+        background: #eff6ff;
+        border-color: #2563eb;
+    }
+
+    .dropzone-box i {
+        color: #2563eb !important;
+    }
+
+    /* Modals */
+    .drive-modal-card {
+        border-radius: 17px;
+    }
+
+    .drive-modal-card .modal-header {
+        padding: 22px 24px 0;
+    }
+
+    .drive-modal-card .form-control,
+    .drive-modal-card .form-select {
+        border-radius: 9px;
+        min-height: 43px;
+        border-color: #e2e8f0;
+    }
+
+    .drive-modal-card .form-control:focus,
+    .drive-modal-card .form-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .drive-section {
+            padding: 17px !important;
+        }
+
+        .drive-folder-grid,
+        .drive-file-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .drive-toolbar {
+            align-items: stretch;
+        }
+
+        .drive-search {
+            max-width: 100%;
+            flex-basis: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .drive-file-actions {
+            flex-wrap: wrap;
+        }
+
+        .drive-file-actions .btn {
+            font-size: 11px;
+        }
+    }
+
     }
 </style>
 @endpush

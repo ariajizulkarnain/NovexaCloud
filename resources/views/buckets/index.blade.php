@@ -207,6 +207,242 @@
             width: 100%;
             padding-left: 72px;
         }
+
+
+    /* =====================================
+    NOVEXACLOUD - BUCKETS REDESIGN
+    ===================================== */
+
+    .bucket-page {
+        padding: 12px 8px 35px;
+        color: #0f172a;
+    }
+
+    .bucket-title {
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        color: #0f172a;
+    }
+
+    .bucket-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .bucket-header .btn-primary {
+        background: #2563eb;
+        border-color: #2563eb;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, .15);
+    }
+
+    .bucket-header .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+    /* Toolbar */
+
+    .bucket-toolbar {
+        background: #ffffff;
+        border: 1px solid #e8edf4;
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 25px;
+        gap: 10px;
+    }
+
+    .bucket-search input {
+        height: 44px;
+        border-radius: 9px;
+        background: #f8fafc;
+        border-color: #e8edf4;
+        font-size: 13px;
+        transition: .2s ease;
+    }
+
+    .bucket-search input:focus {
+        background: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+    }
+
+    .bucket-toolbar button {
+        width: 43px;
+        height: 43px;
+        border-radius: 9px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #64748b;
+    }
+
+    .bucket-toolbar button.btn-primary {
+        background: #2563eb;
+        color: white;
+        border-color: #2563eb;
+    }
+
+    /* Bucket Cards */
+
+    .bucket-card {
+        padding: 21px;
+        border: 1px solid #e8edf4;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+        transition: all .25s ease;
+    }
+
+    .bucket-card:hover {
+        transform: translateY(-4px);
+        border-color: #bfdbfe;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, .07);
+    }
+
+    .bucket-card-top {
+        margin-bottom: 20px;
+    }
+
+    .bucket-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        font-size: 24px;
+    }
+
+    .bucket-card h5 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .bucket-description {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.6;
+        min-height: 21px;
+    }
+
+    .bucket-stats {
+        display: flex;
+        gap: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #f1f5f9;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .bucket-stats span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .bucket-stats i {
+        color: #94a3b8;
+        margin: 0;
+    }
+
+    .bucket-open {
+        display: block;
+        border-radius: 8px;
+    }
+
+    /* Dropdown */
+
+    .bucket-card .dropdown .btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        color: #64748b;
+        background: #f8fafc;
+    }
+
+    .bucket-card .dropdown .btn:hover {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .bucket-card .dropdown-menu {
+        border: 1px solid #e8edf4;
+        border-radius: 11px;
+        padding: 6px;
+    }
+
+    .bucket-card .dropdown-item {
+        border-radius: 7px;
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    /* Empty State */
+
+    .bucket-empty {
+        border: 1px dashed #cbd5e1;
+        border-radius: 16px;
+        background: #ffffff;
+        padding: 70px 20px;
+    }
+
+    .bucket-empty-icon {
+        color: #93c5fd;
+        font-size: 52px;
+    }
+
+    /* List View */
+
+    .bucket-list-mode .bucket-card {
+        border-radius: 13px;
+        padding: 16px 20px;
+    }
+
+    .bucket-list-mode .bucket-card-top {
+        margin: 0;
+    }
+
+    .bucket-list-mode .bucket-stats {
+        gap: 15px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+        .bucket-page {
+            padding: 8px 2px 25px;
+        }
+
+        .bucket-title {
+            font-size: 23px;
+        }
+
+        .bucket-card {
+            padding: 17px;
+        }
+
+        .bucket-header {
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .bucket-header .btn-primary {
+            width: 100%;
+        }
+
+        .bucket-toolbar {
+            padding: 10px;
+        }
+
+        .bucket-list-mode .bucket-card {
+            gap: 12px;
+        }
+    }
+
     }
 </style>
 
